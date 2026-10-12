@@ -1,0 +1,49 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <unistd.h>
+#include <sys/wait.h>
+int main(void)
+{
+    int fd[2];
+    char buffer[128];
+    const char message[] = "Hello through an anonymous pipe!";
+    setvbuf(stdout, NULL, _IONBF, 0);
+    if (pipe(fd) == -1) {
+        perror("pipe");
+        return 1;
+    }
+    printf("pipe() created descriptors: read=%d, write=%d\n",
+           fd[0], fd[1]);
+    pid_t pid = fork();
+    if (pid == -1) {
+        perror("fork");
+        close(fd[0]);
+        close(fd[1]);
+        return 1;
+    }
+    if (pid == 0) {
+        close(fd[1]);
+        ssize_t n = read(fd[0], buffer, sizeof(buffer) - 1);
+        if (n == -1) {
+            perror("read");
+            close(fd[0]);
+            _exit(1);
+        }
+        buffer[n] = '\0';
+        printf("Child received: %s\n", buffer);
+        close(fd[0]);
+        _exit(0);
+    }
+    close(fd[0]);
+    if (write(fd[1], message, strlen(message)) == -1) {
+        perror("write");
+        close(fd[1]);
+        waitpid(pid, NULL, 0);
+        return 1;
+    }
+    printf("Parent sent: %s\n", message);
+    close(fd[1]);
+    waitpid(pid, NULL, 0);
+    return 0;
+}

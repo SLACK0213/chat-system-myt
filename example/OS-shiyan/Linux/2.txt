@@ -1,0 +1,4 @@
+Abc
+Abcdefghijk
+hello world!
+Today is Friday!
