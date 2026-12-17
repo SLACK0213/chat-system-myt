@@ -63,6 +63,10 @@ public:
         //然后进行事件的监控，监控数据发生的改变并调用回调
          _watcher = std::make_shared<etcd::Watcher>(*_client, basedir, std::bind(&Discovery::callback, this, std::placeholders::_1), true);
     }
+    ~Discovery() 
+    {
+        _watcher->Cancel();
+    }
     void callback(const etcd::Response &resp)
     {
         if(resp.is_ok() == false)

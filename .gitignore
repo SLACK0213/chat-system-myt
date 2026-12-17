@@ -1,0 +1,41 @@
+# CMake build directories
+**/build/
+**/cmake-build-*/
+
+# Compiled files
+*.o
+*.a
+*.so
+*.so.*
+*.out
+
+# Executables generated in common
+/code/server/common/a.out
+/code/server/common/test
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+*.tmp
+*.swp
+*~
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Duplicate third-party SDK archive
+/code/server/third/include/aip-cpp-sdk-4.16.7 (1).zip
+
+# Generated test executables
+**/test/mysql_test/main
+**/test/es_test/main
+**/test/redis_test/main
+/example/mail/mail
+/example/mail/smtp_test

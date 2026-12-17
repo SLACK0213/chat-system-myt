@@ -26,10 +26,10 @@ void init_logger(bool mode , const std::string &file , int32_t level)
     g_default_logger->set_pattern("[%n][%H:%M:%S][%t][%-8l]%v");
 }
 
-#define LOG_TRACE(format , ...) g_default_logger->trace(std::string("[{}:{}] ") + format , __FILE__ , __LINE__ , ##__VA_ARGS__);
-#define LOG_DEBUG(format , ...) g_default_logger->debug(std::string("[{}:{}] ") + format , __FILE__ , __LINE__ , ##__VA_ARGS__);
-#define LOG_INFO(format , ...) g_default_logger->info( std::string("[{}:{}] ") + format , __FILE__ , __LINE__ , ##__VA_ARGS__);
-#define LOG_WARN(format , ...) g_default_logger->warn(std::string("[{}:{}] ") + format , __FILE__ , __LINE__ , ##__VA_ARGS__);
-#define LOG_ERROR(format , ...) g_default_logger->error(std::string("[{}:{}] ") + format , __FILE__ , __LINE__ , ##__VA_ARGS__);
-#define LOG_FATAL(format , ...) g_default_logger->critical(std::string("[{}:{}] ") + format , __FILE__ , __LINE__ , ##__VA_ARGS__);
+#define LOG_TRACE(format , ...)  bite_im::g_default_logger->trace(std::string("[{}:{}] ") + format , __FILE__ , __LINE__ , ##__VA_ARGS__);
+#define LOG_DEBUG(format , ...)  bite_im::g_default_logger->debug(std::string("[{}:{}] ") + format , __FILE__ , __LINE__ , ##__VA_ARGS__);
+#define LOG_INFO(format , ...)  bite_im::g_default_logger->info( std::string("[{}:{}] ") + format , __FILE__ , __LINE__ , ##__VA_ARGS__);
+#define LOG_WARN(format , ...)  bite_im::g_default_logger->warn(std::string("[{}:{}] ") + format , __FILE__ , __LINE__ , ##__VA_ARGS__);
+#define LOG_ERROR(format , ...)  bite_im::g_default_logger->error(std::string("[{}:{}] ") + format , __FILE__ , __LINE__ , ##__VA_ARGS__);
+#define LOG_FATAL(format , ...)  bite_im::g_default_logger->critical(std::string("[{}:{}] ") + format , __FILE__ , __LINE__ , ##__VA_ARGS__);
 }
